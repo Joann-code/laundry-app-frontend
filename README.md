@@ -1,30 +1,42 @@
 # Lauvdry - Laundry App Frontend Prototype
 
-<img width="1919" height="1084" alt="Screenshot 2026-05-13 175610" src="https://github.com/user-attachments/assets/c8b9c847-c930-4b7b-ab5d-69af1c978a90" />
-<img width="1919" height="1080" alt="Screenshot 2026-05-13 181859" src="https://github.com/user-attachments/assets/32270e46-4d73-45f4-85c9-99af24eed7c8" />
-<img width="1919" height="1077" alt="Screenshot 2026-05-13 234611" src="https://github.com/user-attachments/assets/a7619da9-ec53-4967-8cd0-4776e36af6bd" />
-<img width="1919" height="1079" alt="Screenshot 2026-05-13 181907" src="https://github.com/user-attachments/assets/7a184eda-e9ce-4d68-8fd9-fbe67236dff5" />
+<img width="1919" height="1074" alt="image" src="https://github.com/user-attachments/assets/3998d22f-6c3d-4eb2-b534-eab7d746b504" />
+<img width="1919" height="1073" alt="image" src="https://github.com/user-attachments/assets/7bccb710-016f-494d-8497-dd5f7ee4847a" />
+<img width="1919" height="1080" alt="image" src="https://github.com/user-attachments/assets/f066ae0e-4b06-4da3-ac25-cf3cb00e4c78" />
+<img width="1919" height="1080" alt="image" src="https://github.com/user-attachments/assets/f3bef806-12f5-4b56-b80d-ab2938cc8c19" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/7c02a37f-1796-44d0-b215-ad97e9743d8b" />
 
 
-## Deskripsi Project
-Lauvdry adalah antarmuka web responsif untuk layanan laundry premium. Project ini dibangun murni menggunakan pendekatan sisi klien untuk 
-mendemonstrasikan pengelolaan state yang dinamis, sistem autentikasi sederhana, dan alur pemesanan yang mulus tanpa bergantung pada backend atau database eksternal.
+## Project Description
+Lauvdry is a responsive web interface for a premium laundry service. This project is built purely using a client-side approach to demonstrate dynamic state management, 
+a simple authentication system, and a seamless ordering flow without relying on an external backend or databasel.
 
-## Fitur Utama
-* **Autentikasi Simulasi:** Sistem sign up dan login yang menggunakan LocalStorage. Data riwayat dan pesanan diisolasi secara unik berdasarkan email pengguna.
-* **Dasbor Dinamis:** Menampilkan status pesanan aktif secara real-time dengan kalkulasi estimasi selesai, serta riwayat pesanan terbaru.
-* **Alur Pemesanan Interaktif:** Pemilihan layanan secara bertahap, opsi logistik dengan kalender dinamis bawaan, dan pemilihan metode pembayaran dengan modal interaktif.
-* **Kalkulasi Otomatis:** Perhitungan harga secara instan berdasarkan estimasi berat pakaian dan jenis layanan yang dipilih.
-* **Desain Responsif:** Dibangun dengan Tailwind CSS untuk memastikan tata letak dan navigasi yang ergonomis baik di perangkat seluler maupun desktop.
+## Key Features
+* *Simulated Authentication*  : Sign up and login system utilizing LocalStorage. Order and history data are uniquely isolated based on the user email.
+* *Dynamic Dashboard*         : Displays active order status in real-time with calculated estimated completion, along with recent order history.
+* *Interactive Ordering Flow* : Step-by-step service selection, logistics options featuring a built-in dynamic calendar, and payment method selection using interactive modals.
+* *Automatic Calculation*     : Instant price calculation based on the estimated clothing weight and selected service type.
+* *Responsive Design*         : Built with Tailwind CSS to ensure an ergonomic layout and smooth navigation across both mobile and desktop devices.
 
-## Teknologi yang Digunakan
+## Technologies Used
 * HTML5
 * Tailwind CSS (via CDN)
 * Vanilla JavaScript
 * Material Symbols (Google Fonts)
-* LocalStorage API untuk pengelolaan data state
+* LocalStorage API for state data management
 
+## Getting Started / How to Use
+Since this project is fully client-side, you do not need to install any backend dependencies or run a local server to test it.
 
-## Tentang Project
-Project ini menunjukkan fleksibilitas dalam pengembangan web, membuktikan kemampuan menerjemahkan logika bisnis ke dalam antarmuka pengguna yang bersih, 
-fungsional, dan sepenuhnya interaktif tanpa framework JavaScript tambahan.
+1. Clone this repository or download the files to your local machine.
+
+2. Open the index.html file in any modern web browser.
+
+3. Authentication Required: You must be logged in to access the dashboard and place an order.
+
+4. Creating an Account: If you do not have an account, navigate to the login page and select the sign-up option to register a new account. Your credentials and session data will be temporarily saved in your browsers LocalStorage.
+
+5. Placing an Order: Once logged in, explore the ordering page to select services, pick drop-off/pickup dates, and see the dynamic calculations and modals in action.
+
+## About the Project
+This project demonstrates flexibility in web development, proving the ability to translate business logic into a clean, functional, and fully interactive user interface without the need for heavy JavaScript frameworks.
