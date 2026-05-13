@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Layanan - Lauvdry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#003751",
+                        "on-error": "#ffffff",
+                        "outline": "#6e7881",
+                        "tertiary-container": "#de8712",
+                        "surface-dim": "#d6dae0",
+                        "secondary": "#006c49",
+                        "on-surface-variant": "#3e4850",
+                        "on-primary-fixed": "#001e2f",
+                        "inverse-primary": "#89ceff",
+                        "tertiary-fixed-dim": "#ffb86e",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f6faff",
+                        "surface-container": "#eaeef4",
+                        "surface-container-highest": "#dee3e9",
+                        "on-surface": "#171c20",
+                        "inverse-surface": "#2c3135",
+                        "on-tertiary-fixed": "#2c1600",
+                        "tertiary": "#8a5100",
+                        "on-secondary-container": "#00714d",
+                        "surface-tint": "#006591",
+                        "primary-container": "#0ea5e9",
+                        "tertiary-fixed": "#ffdcbd",
+                        "surface-bright": "#f6faff",
+                        "error-container": "#ffdad6",
+                        "primary": "#006591",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#bec8d2",
+                        "surface-variant": "#dee3e9",
+                        "on-primary-fixed-variant": "#004c6e",
+                        "on-secondary-fixed": "#002113",
+                        "on-background": "#171c20",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed-dim": "#89ceff",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e4e8ee",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-low": "#f0f4fa",
+                        "inverse-on-surface": "#edf1f7",
+                        "on-error-container": "#93000a",
+                        "background": "#f6faff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-container": "#4d2b00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "xs": "0.25rem",
+                        "gutter": "24px",
+                        "md": "1rem",
+                        "container-max": "1200px",
+                        "sm": "0.5rem",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pb-24 md:pb-0">
+
+    <!-- TopAppBar -->
+    <header class="bg-surface shadow-sm fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg py-md mx-auto transition-all duration-200">
+        <div class="max-w-container-max w-full mx-auto flex justify-between items-center">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Lauvdry</h1>
+            <!-- Web Navigation -->
+            <nav class="hidden md:flex items-center space-x-lg">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity" href="dashboard.html">Beranda</a>
+                <!-- Active Item: Layanan -->
+                <a class="font-label-md text-label-md text-primary border-b-2 border-primary py-xs hover:opacity-80 transition-opacity" href="layanan.html">Layanan</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity" href="riwayatpesanan.html">Pesanan</a>
+            </nav>
+            <button onclick="location.href='profil.html'" class="hover:opacity-80 transition-opacity active:scale-95 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-[28px]">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Canvas -->
+    <main class="flex-grow pt-28 pb-12 px-md md:px-gutter max-w-container-max mx-auto w-full flex flex-col gap-xl">
+        
+        <!-- Header Title -->
+        <div class="mb-md md:mb-lg text-center md:text-left">
+            <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Layanan Kami</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Pilih jenis layanan yang paling sesuai dengan kebutuhan pakaian Anda. Kami menjamin kebersihan dan kerapian untuk setiap helai kain.</p>
+        </div>
+
+        <!-- Service Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            
+            <!-- Card 1: Cuci Kiloan -->
+            <div class="bg-surface-container-lowest rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.04)] border border-outline-variant/30 p-lg flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-14 h-14 rounded-full bg-primary-container/10 text-primary flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[32px]">local_laundry_service</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cuci Kiloan</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-grow">
+                    Solusi tepat dan hemat untuk pakaian sehari-hari Anda. Dihitung berdasarkan berat pakaian (per kilogram).
+                </p>
+                <ul class="flex flex-col gap-2 mb-xl">
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Gratis lipat dan setrika rapi
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Deterjen premium anti-alergi
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Pengerjaan reguler (2-3 hari)
+                    </li>
+                </ul>
+                <div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center">
+                    <span class="font-label-md text-label-md text-on-surface-variant">Mulai dari</span>
+                    <span class="font-headline-md text-headline-md text-primary text-xl">Rp 8.000<span class="text-sm font-normal text-on-surface-variant">/kg</span></span>
+                </div>
+            </div>
+
+            <!-- Card 2: Cuci Satuan -->
+            <div class="bg-surface-container-lowest rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.04)] border border-outline-variant/30 p-lg flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-14 h-14 rounded-full bg-primary-container/10 text-primary flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[32px]">checkroom</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cuci Satuan</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-grow">
+                    Perawatan khusus dan mendetail untuk pakaian berharga atau berbahan sensitif Anda.
+                </p>
+                <ul class="flex flex-col gap-2 mb-xl">
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Cocok untuk Jas, Gaun, Jaket
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Layanan cuci Tas & Sepatu
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Dry Cleaning tersedia
+                    </li>
+                </ul>
+                <div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center">
+                    <span class="font-label-md text-label-md text-on-surface-variant">Harga</span>
+                    <span class="font-headline-md text-headline-md text-primary text-xl">Sesuai Item</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Cuci Kilat -->
+            <div class="bg-surface-container-lowest rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.04)] border border-outline-variant/30 p-lg flex flex-col hover:-translate-y-1 transition-transform duration-300 relative overflow-hidden">
+                <div class="absolute top-4 right-4 bg-error-container text-on-error-container text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wider">
+                    EXPRESS
+                </div>
+                <div class="w-14 h-14 rounded-full bg-primary-container/10 text-primary flex items-center justify-center mb-md">
+                    <span class="material-symbols-outlined text-[32px]">bolt</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cuci Kilat (24 Jam)</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-grow">
+                    Layanan prioritas tinggi untuk Anda yang membutuhkan pakaian bersih dalam waktu singkat.
+                </p>
+                <ul class="flex flex-col gap-2 mb-xl">
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Selesai dalam 24 jam
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Berlaku untuk layanan kiloan
+                    </li>
+                    <li class="flex items-center gap-2 text-on-surface font-body-md text-body-md text-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                        Kualitas tetap terjamin
+                    </li>
+                </ul>
+                <div class="mt-auto pt-md border-t border-surface-container-high flex justify-between items-center">
+                    <span class="font-label-md text-label-md text-on-surface-variant">Tambahan</span>
+                    <span class="font-headline-md text-headline-md text-primary text-xl">+ 50%</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Call to Action -->
+        <div class="bg-primary-container/10 rounded-2xl p-lg md:p-xl flex flex-col md:flex-row items-center justify-between gap-lg mt-md">
+            <div>
+                <h3 class="font-headline-md text-headline-md text-primary mb-2 text-center md:text-left">Sudah tahu layanan yang diinginkan?</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant text-center md:text-left">Kurir kami siap menjemput pakaian kotor Anda hari ini.</p>
+            </div>
+            <button onclick="location.href='buatpesanan.html'" class="bg-primary text-on-primary font-label-md text-label-md px-xl py-4 rounded-xl hover:opacity-90 transition-opacity active:scale-95 shadow-md flex items-center gap-2 whitespace-nowrap w-full md:w-auto justify-center">
+                Buat Pesanan Sekarang
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-md pb-safe py-sm bg-surface shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.04)] rounded-t-xl transition-transform duration-200">
+        <button onclick="location.href='dashboard.html'" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors duration-200 active:scale-90 rounded-xl">
+            <span class="material-symbols-outlined mb-1">home</span>
+            <span class="font-label-md text-[10px] md:text-label-md">Beranda</span>
+        </button>
+        <!-- Active Item: Layanan -->
+        <button class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-xl px-4 py-1 transition-transform duration-200 active:scale-90">
+            <span class="material-symbols-outlined mb-1 filled">local_laundry_service</span>
+            <span class="font-label-md text-[10px] md:text-label-md">Layanan</span>
+        </button>
+        <button onclick="location.href='riwayatpesanan.html'" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors duration-200 active:scale-90 rounded-xl">
+            <span class="material-symbols-outlined mb-1">receipt_long</span>
+            <span class="font-label-md text-[10px] md:text-label-md">Pesanan</span>
+        </button>
+        <button onclick="location.href='profil.html'" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/50 transition-colors duration-200 active:scale-90 rounded-xl">
+            <span class="material-symbols-outlined mb-1">person</span>
+            <span class="font-label-md text-[10px] md:text-label-md">Profil</span>
+        </button>
+    </nav>
+</body>
+</html>

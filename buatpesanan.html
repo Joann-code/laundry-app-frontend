@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>LinenFresh - Buat Pesanan</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#006591",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#0ea5e9",
+                        "surface": "#f6faff",
+                        "on-surface": "#171c20",
+                        "on-surface-variant": "#3e4850",
+                        "outline-variant": "#bec8d2",
+                        "surface-container": "#eaeef4",
+                        "surface-container-high": "#e4e8ee",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    },
+                    borderRadius: { "xl": "0.75rem" },
+                    spacing: { "sm": "0.5rem", "md": "1rem", "lg": "1.5rem", "xl": "2.5rem", "container-max": "1200px" },
+                    fontFamily: {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        .minimal-input {
+            background-color: theme('colors.surface-container');
+            border: 1px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+        .minimal-input:focus {
+            background-color: theme('colors.surface-container-lowest');
+            border: 2px solid theme('colors.primary-container');
+            outline: none;
+            box-shadow: none;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-[1024px] pb-[120px]">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-surface-container">
+        <div class="max-w-container-max mx-auto px-lg py-md flex items-center justify-between">
+            <button type="button" onclick="location.href='dashboard.html'" class="p-2 -ml-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="font-headline-md font-bold text-on-surface text-center flex-1">Buat Pesanan</h1>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-lg py-xl flex flex-col gap-xl">
+        
+        <!-- Progress Steps -->
+        <div class="flex items-center justify-between px-md">
+            <div class="flex flex-col items-center gap-2">
+                <div id="step-1-circle" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant font-label-md flex items-center justify-center transition-colors duration-300">1</div>
+                <span id="step-1-text" class="font-label-md text-on-surface-variant transition-colors duration-300">Layanan</span>
+            </div>
+            <div id="line-1" class="h-[2px] flex-1 bg-surface-container-high mx-sm rounded-full transition-colors duration-300"></div>
+            
+            <div class="flex flex-col items-center gap-2">
+                <div id="step-2-circle" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant font-label-md flex items-center justify-center transition-colors duration-300">2</div>
+                <span id="step-2-text" class="font-label-md text-on-surface-variant transition-colors duration-300">Logistik</span>
+            </div>
+            <div id="line-2" class="h-[2px] flex-1 bg-surface-container-high mx-sm rounded-full transition-colors duration-300"></div>
+            
+            <div class="flex flex-col items-center gap-2">
+                <div id="step-3-circle" class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant font-label-md flex items-center justify-center transition-colors duration-300">3</div>
+                <span id="step-3-text" class="font-label-md text-on-surface-variant transition-colors duration-300">Bayar</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Layanan -->
+        <section class="flex flex-col gap-lg">
+            <div>
+                <h2 class="font-headline-md font-bold text-on-surface">Pilih Layanan Utama</h2>
+                <p class="text-on-surface-variant mt-1 text-sm">Pilih jenis layanan yang paling sesuai dengan kebutuhan Anda hari ini.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                
+                <label class="cursor-pointer group relative">
+                    <input class="sr-only" name="service" type="radio" value="kiloan">
+                    <div class="card-body h-full bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-lg transition-all flex flex-col gap-md relative overflow-hidden">
+                        <div class="check-bg absolute top-0 right-0 w-16 h-16 bg-primary-container/10 rounded-bl-full hidden"></div>
+                        <div class="icon-bg w-12 h-12 rounded-full bg-surface-container text-on-surface-variant group-hover:text-primary-container flex items-center justify-center z-10 transition-colors">
+                            <span class="material-symbols-outlined text-2xl">local_laundry_service</span>
+                        </div>
+                        <div class="z-10 flex-1">
+                            <h3 class="font-bold text-on-surface">Cuci Kiloan</h3>
+                            <p class="text-on-surface-variant mt-1 text-xs">Pakaian sehari-hari, dihitung per kilogram.</p>
+                        </div>
+                        <div class="z-10 mt-auto pt-sm border-t border-surface-container">
+                            <span class="price-text text-sm font-medium text-on-surface-variant">Mulai Rp 8.000 /kg</span>
+                        </div>
+                        <div class="check-icon absolute top-md right-md text-primary-container hidden">
+                            <span class="material-symbols-outlined filled">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cursor-pointer group relative">
+                    <input class="sr-only" name="service" type="radio" value="satuan">
+                    <div class="card-body h-full bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-lg transition-all flex flex-col gap-md relative overflow-hidden">
+                        <div class="check-bg absolute top-0 right-0 w-16 h-16 bg-primary-container/10 rounded-bl-full hidden"></div>
+                        <div class="icon-bg w-12 h-12 rounded-full bg-surface-container text-on-surface-variant group-hover:text-primary-container flex items-center justify-center z-10 transition-colors">
+                            <span class="material-symbols-outlined text-2xl">checkroom</span>
+                        </div>
+                        <div class="z-10 flex-1">
+                            <h3 class="font-bold text-on-surface">Cuci Satuan</h3>
+                            <p class="text-on-surface-variant mt-1 text-xs">Perlakuan khusus untuk jas, gaun, sepatu, dll.</p>
+                        </div>
+                        <div class="z-10 mt-auto pt-sm border-t border-surface-container">
+                            <span class="price-text text-sm font-medium text-on-surface-variant">Sesuai jenis item</span>
+                        </div>
+                        <div class="check-icon absolute top-md right-md text-primary-container hidden">
+                            <span class="material-symbols-outlined filled">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cursor-pointer group relative">
+                    <input class="sr-only" name="service" type="radio" value="kilat">
+                    <div class="card-body h-full bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-lg transition-all flex flex-col gap-md relative overflow-hidden">
+                        <div class="check-bg absolute top-0 right-0 w-16 h-16 bg-primary-container/10 rounded-bl-full hidden"></div>
+                        <div class="icon-bg w-12 h-12 rounded-full bg-surface-container text-on-surface-variant group-hover:text-primary-container flex items-center justify-center z-10 transition-colors">
+                            <span class="material-symbols-outlined text-2xl">bolt</span>
+                        </div>
+                        <div class="z-10 flex-1">
+                            <h3 class="font-bold text-on-surface">Cuci Kilat (24 Jam)</h3>
+                            <p class="text-on-surface-variant mt-1 text-xs">Prioritas utama selesai dalam 24 jam.</p>
+                        </div>
+                        <div class="z-10 mt-auto pt-sm border-t border-surface-container">
+                            <span class="price-text text-sm font-medium text-on-surface-variant">+50% harga normal</span>
+                        </div>
+                        <div class="check-icon absolute top-md right-md text-primary-container hidden">
+                            <span class="material-symbols-outlined filled">check_circle</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Form Berat -->
+            <div id="form-berat-pakaian" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex-col gap-md relative overflow-hidden mt-2">
+                <div class="absolute left-0 top-0 w-1 h-full bg-primary-container"></div>
+                <h3 class="font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-container">scale</span>
+                    Estimasi Berat Pakaian
+                </h3>
+                <div class="flex items-center gap-4">
+                    <div class="flex-1">
+                        <label class="text-on-surface-variant text-sm block mb-2">Berapa kilogram perkiraan cucian kamu?</label>
+                        <div class="relative">
+                            <input id="input-berat" class="minimal-input w-full rounded-lg pl-4 pr-12 py-3" type="number" min="1" step="0.5" placeholder="Contoh: 3.5">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-surface-container-high my-sm">
+
+        <!-- Section 2: Logistik -->
+        <section class="flex flex-col gap-lg">
+            <div>
+                <h2 class="font-headline-md font-bold text-on-surface">Metode Pengiriman</h2>
+                <p class="text-on-surface-variant mt-1 text-sm">Bagaimana pakaian Anda sampai ke kami?</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                
+                <label class="cursor-pointer relative">
+                    <input class="sr-only" name="logistics" type="radio" value="antar">
+                    <div class="card-body bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-md flex items-center gap-md transition-colors">
+                        <div class="icon-bg w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined">local_shipping</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-on-surface">Antar Jemput</h3>
+                            <p class="text-on-surface-variant text-xs">Kurir akan datang ke lokasi Anda</p>
+                        </div>
+                        <div class="text-outline-variant transition-colors">
+                            <span class="radio-checked material-symbols-outlined hidden filled">radio_button_checked</span>
+                            <span class="radio-unchecked material-symbols-outlined block">radio_button_unchecked</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cursor-pointer relative">
+                    <input class="sr-only" name="logistics" type="radio" value="bawa">
+                    <div class="card-body bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-md flex items-center gap-md transition-colors">
+                        <div class="icon-bg w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined">storefront</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-on-surface">Bawa ke Outlet</h3>
+                            <p class="text-on-surface-variant text-xs">Drop-off mandiri di cabang terdekat</p>
+                        </div>
+                        <div class="text-outline-variant transition-colors">
+                            <span class="radio-checked material-symbols-outlined hidden filled">radio_button_checked</span>
+                            <span class="radio-unchecked material-symbols-outlined block">radio_button_unchecked</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Form Antar Jemput -->
+            <div id="form-antar-jemput" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex-col gap-md relative overflow-hidden mt-2">
+                <div class="absolute left-0 top-0 w-1 h-full bg-primary-container z-10"></div>
+                <h3 class="font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary-container">location_on</span>
+                    Detail Penjemputan
+                </h3>
+                <div class="flex flex-col gap-sm">
+                    <label class="text-on-surface-variant text-sm">Alamat Lengkap</label>
+                    <textarea class="minimal-input w-full rounded-lg px-4 py-3 resize-none h-24" placeholder="Masukkan alamat detail..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <div class="flex flex-col gap-sm">
+                        <label class="text-on-surface-variant text-sm">Tanggal Jemput</label>
+                        <div class="relative">
+                            <input class="minimal-input w-full rounded-lg pl-10 pr-4 py-3" type="date">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">calendar_today</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-sm">
+                        <label class="text-on-surface-variant text-sm">Waktu Jemput</label>
+                        <div class="relative">
+                            <select class="minimal-input w-full rounded-lg pl-10 pr-10 py-3 appearance-none bg-no-repeat" style="background-position: right 1rem center; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\' stroke=\'%236e7881\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M19 9l-7 7-7-7\'/></svg>'); background-size: 1.5em 1.5em;">
+                                <option>Pagi (08:00 - 12:00)</option>
+                                <option>Siang (12:00 - 16:00)</option>
+                                <option>Sore (16:00 - 20:00)</option>
+                            </select>
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">schedule</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Bawa ke Outlet -->
+            <div id="form-bawa-outlet" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl flex-col md:flex-row relative overflow-hidden mt-2">
+                <div class="absolute left-0 top-0 w-1 h-full bg-primary-container z-10 hidden md:block"></div>
+                
+                <section class="w-full md:w-1/2 p-lg border-b md:border-b-0 md:border-r border-surface-variant bg-surface/50 flex flex-col relative">
+                    <div class="absolute left-0 top-0 w-1 h-full bg-primary-container md:hidden z-10"></div>
+                    <div class="mb-lg flex justify-between items-center">
+                        <h3 class="font-bold text-on-surface">Pilih Tanggal Drop-off</h3>
+                        <div class="flex gap-sm">
+                            <button type="button" id="prev-month" class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            <span id="current-month-text" class="text-sm font-medium flex items-center justify-center w-28">Bulan</span>
+                            <button type="button" id="next-month" class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-7 gap-xs mb-sm text-center text-xs text-on-surface-variant font-medium">
+                        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                    </div>
+                    
+                    <!-- Calendar Inject -->
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-xs text-center flex-grow"></div>
+                    
+                    <div class="mt-lg flex items-center gap-sm text-on-surface-variant bg-surface-container p-sm rounded-lg">
+                        <span class="material-symbols-outlined text-primary">storefront</span>
+                        <span class="text-xs">Drop-off di: <strong>LinenFresh Pusat</strong></span>
+                    </div>
+                </section>
+
+                <section class="w-full md:w-1/2 p-lg flex flex-col">
+                    <div class="mb-lg">
+                        <h3 class="font-bold text-on-surface mb-1">Waktu Tersedia</h3>
+                        <p id="selected-date-text" class="text-xs text-on-surface-variant">Pilih hari...</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-sm flex-grow overflow-y-auto pr-2 pb-md">
+                        <div class="col-span-2 mb-sm mt-xs"><span class="text-xs text-outline">Pagi</span></div>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">08:00 - 10:00</button>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">10:00 - 12:00</button>
+
+                        <div class="col-span-2 mb-sm mt-md"><span class="text-xs text-outline">Siang / Sore</span></div>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">12:00 - 14:00</button>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">14:00 - 16:00</button>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">16:00 - 18:00</button>
+
+                        <div class="col-span-2 mb-sm mt-md"><span class="text-xs text-outline">Malam</span></div>
+                        <button type="button" class="time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm">18:00 - 20:00</button>
+                        <button type="button" class="py-2 px-sm rounded-lg border border-surface-variant/50 bg-surface-variant/20 text-on-surface-variant/40 cursor-not-allowed text-sm" disabled>20:00 - 22:00</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <hr class="border-surface-container-high my-sm">
+
+        <!-- Section 3: Pembayaran -->
+        <section class="flex flex-col gap-lg mb-xl">
+            <div>
+                <h2 class="font-headline-md font-bold text-on-surface">Metode Pembayaran</h2>
+                <p class="text-on-surface-variant mt-1 text-sm">Pilih cara pembayaran yang nyaman untuk Anda.</p>
+            </div>
+            <div class="flex flex-col gap-sm">
+                
+                <label class="cursor-pointer relative">
+                    <input class="sr-only" name="payment" type="radio" value="qris">
+                    <div class="card-body bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-md flex items-center gap-md transition-colors">
+                        <div class="icon-bg w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface transition-colors">
+                            <span class="material-symbols-outlined text-2xl">qr_code_scanner</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-on-surface">QRIS / E-Wallet</h3>
+                            <p class="text-on-surface-variant text-xs mt-1">Gopay, OVO, Dana, ShopeePay, Mobile Banking</p>
+                        </div>
+                        <div class="text-outline-variant transition-colors">
+                            <span class="radio-checked material-symbols-outlined hidden filled">radio_button_checked</span>
+                            <span class="radio-unchecked material-symbols-outlined block">radio_button_unchecked</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cursor-pointer relative">
+                    <input class="sr-only" name="payment" type="radio" value="cod">
+                    <div class="card-body bg-surface-container-lowest border border-outline-variant hover:border-primary-container/50 rounded-xl p-md flex items-center gap-md transition-colors">
+                        <div class="icon-bg w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface transition-colors">
+                            <span class="material-symbols-outlined text-2xl">payments</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-on-surface">Bayar di Tempat (COD)</h3>
+                            <p class="text-on-surface-variant text-xs mt-1">Bayar tunai kepada kurir saat penjemputan</p>
+                        </div>
+                        <div class="text-outline-variant transition-colors">
+                            <span class="radio-checked material-symbols-outlined hidden filled">radio_button_checked</span>
+                            <span class="radio-unchecked material-symbols-outlined block">radio_button_unchecked</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-surface-container-high shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.05)] z-50">
+        <div class="max-w-container-max mx-auto px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+                <span class="text-on-surface-variant text-sm font-medium">Estimasi Biaya</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                    <span id="display-harga" class="text-on-surface-variant text-xs">(Dihitung saat tiba)</span>
+                </div>
+            </div>
+            <button id="btn-pesan" type="button" class="bg-primary-container text-white font-bold px-6 py-3 rounded-xl shadow-md hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
+                Pesan Sekarang
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up QRIS -->
+    <div id="modal-qris" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Latar belakang gelap -->
+        <div class="absolute inset-0 bg-on-background/40 backdrop-blur-sm transition-opacity" onclick="closeQrisModal()"></div>
+        
+        <!-- Konten Popup Barcode -->
+        <div class="bg-surface-container-lowest w-[90%] max-w-sm rounded-2xl shadow-xl z-10 p-6 flex flex-col items-center gap-4 transform transition-all">
+            <div class="w-full flex justify-between items-center mb-2 border-b border-surface-container-high pb-4">
+                <h3 class="font-bold text-lg text-on-surface">Pembayaran QRIS</h3>
+                <button onclick="closeQrisModal()" class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            
+            <p class="text-sm text-on-surface-variant text-center">Silakan pindai kode QR di bawah ini menggunakan aplikasi pembayaran Anda.</p>
+            
+            <!-- Kotak Barcode Mockup -->
+            <div class="w-48 h-48 bg-white border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-2 mt-2">
+                <span class="material-symbols-outlined text-outline-variant text-[64px]">qr_code_2</span>
+                <span class="text-xs text-outline font-medium mt-2">LinenFresh Laundry</span>
+            </div>
+
+            <h4 id="qris-total" class="font-bold text-2xl text-primary mt-2">Rp 0</h4>
+
+            <button onclick="prosesPesananAkhir()" class="w-full px-5 py-3 mt-2 bg-primary text-white font-bold rounded-xl hover:opacity-90 shadow-sm transition-opacity">
+                Saya Sudah Bayar
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIKA UTAMA -->
+    <script>
+        // Variabel global
+        let currentTotal = 0;
+        let globalSelectedDate = new Date(); // Menyimpan tanggal dari kalender
+        
+        function closeQrisModal() {
+            document.getElementById('modal-qris').classList.add('hidden');
+            document.getElementById('modal-qris').classList.remove('flex');
+        }
+
+        // Fungsi menyimpan pesanan akhir
+        function prosesPesananAkhir() {
+            const selectedService = document.querySelector('input[name="service"]:checked');
+            const selectedLogistic = document.querySelector('input[name="logistics"]:checked');
+            const berat = document.getElementById('input-berat').value || 0;
+            const serviceText = selectedService.closest('label').querySelector('h3').textContent;
+            
+            let finalServiceName = serviceText;
+            if(selectedService.value !== 'satuan') finalServiceName += ' • ' + berat + ' kg';
+
+            // Menentukan Tanggal Dasar Pengerjaan
+            let baseDate = new Date();
+            if (selectedLogistic && selectedLogistic.value === 'antar') {
+                const dateInput = document.querySelector('input[type="date"]').value;
+                if (dateInput) baseDate = new Date(dateInput);
+            } else if (selectedLogistic && selectedLogistic.value === 'bawa') {
+                baseDate = globalSelectedDate; 
+            }
+
+            // Kalkulasi Estimasi (Kilat = +1 hari, Reguler = +2 hari)
+            let finishDate = new Date(baseDate);
+            if (selectedService.value === 'kilat') {
+                finishDate.setDate(finishDate.getDate() + 1);
+            } else {
+                finishDate.setDate(finishDate.getDate() + 2);
+            }
+
+            const estSelesaiFormat = finishDate.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ', 17:00';
+
+            const newOrder = {
+                id: '#LF-' + Math.floor(1000 + Math.random() * 9000),
+                serviceName: finalServiceName,
+                price: currentTotal > 0 ? 'Rp ' + currentTotal.toLocaleString('id-ID') : 'Dihitung saat tiba',
+                status: 'Sedang Diproses',
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                estSelesai: estSelesaiFormat // Simpan tanggal estimasi selesai
+            };
+
+            const userEmail = localStorage.getItem('currentUserEmail');
+            const storageKey = 'linenfresh_orders_' + userEmail;
+            
+            let orders = JSON.parse(localStorage.getItem(storageKey)) || [];
+            orders.unshift(newOrder); 
+            localStorage.setItem(storageKey, JSON.stringify(orders));
+
+            window.location.href = 'sukses.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if(localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'index.html';
+
+            const services = document.querySelectorAll('input[name="service"]');
+            const logistics = document.querySelectorAll('input[name="logistics"]');
+            const payments = document.querySelectorAll('input[name="payment"]');
+            
+            const formAntarJemput = document.getElementById('form-antar-jemput');
+            const formBawaOutlet = document.getElementById('form-bawa-outlet');
+            const formBeratPakaian = document.getElementById('form-berat-pakaian');
+            const inputBerat = document.getElementById('input-berat');
+            const displayHarga = document.getElementById('display-harga');
+
+            function updateProgress() {
+                services.forEach(radio => {
+                    const card = radio.closest('label').querySelector('.card-body');
+                    const iconBg = card.querySelector('.icon-bg');
+                    const priceText = card.querySelector('.price-text');
+                    const checkIcon = card.querySelector('.check-icon');
+                    const checkBg = card.querySelector('.check-bg');
+
+                    if(radio.checked) {
+                        card.classList.add('border-2', 'border-primary-container', 'shadow-sm');
+                        card.classList.remove('border-outline-variant');
+                        iconBg.classList.add('bg-primary-container/10', 'text-primary-container');
+                        iconBg.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                        priceText.classList.add('text-primary-container');
+                        priceText.classList.remove('text-on-surface-variant');
+                        checkIcon.classList.remove('hidden'); checkBg.classList.remove('hidden');
+                    } else {
+                        card.classList.remove('border-2', 'border-primary-container', 'shadow-sm');
+                        card.classList.add('border-outline-variant');
+                        iconBg.classList.remove('bg-primary-container/10', 'text-primary-container');
+                        iconBg.classList.add('bg-surface-container', 'text-on-surface-variant');
+                        priceText.classList.remove('text-primary-container');
+                        priceText.classList.add('text-on-surface-variant');
+                        checkIcon.classList.add('hidden'); checkBg.classList.add('hidden');
+                    }
+                });
+
+                [...logistics, ...payments].forEach(radio => {
+                    const card = radio.closest('label').querySelector('.card-body');
+                    const iconBg = card.querySelector('.icon-bg');
+                    const radioUnchecked = card.querySelector('.radio-unchecked');
+                    const radioChecked = card.querySelector('.radio-checked');
+
+                    if(radio.checked) {
+                        card.classList.add('border-2', 'border-primary-container', 'bg-primary-container/5', 'shadow-sm');
+                        card.classList.remove('border-outline-variant');
+                        if(iconBg) {
+                            iconBg.classList.add('bg-primary-container/10', 'text-primary-container');
+                            iconBg.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                        }
+                        radioUnchecked.classList.add('hidden'); radioUnchecked.classList.remove('block');
+                        radioChecked.classList.remove('hidden'); radioChecked.classList.add('block');
+                        radioChecked.parentElement.classList.add('text-primary-container');
+                        radioChecked.parentElement.classList.remove('text-outline-variant');
+                    } else {
+                        card.classList.remove('border-2', 'border-primary-container', 'bg-primary-container/5', 'shadow-sm');
+                        card.classList.add('border-outline-variant');
+                        if(iconBg) {
+                            iconBg.classList.remove('bg-primary-container/10', 'text-primary-container');
+                            iconBg.classList.add('bg-surface-container', 'text-on-surface-variant');
+                        }
+                        radioUnchecked.classList.remove('hidden'); radioUnchecked.classList.add('block');
+                        radioChecked.classList.add('hidden'); radioChecked.classList.remove('block');
+                        radioChecked.parentElement.classList.remove('text-primary-container');
+                        radioChecked.parentElement.classList.add('text-outline-variant');
+                    }
+                });
+
+                const selectedLogistic = document.querySelector('input[name="logistics"]:checked');
+                if (selectedLogistic) {
+                    if (selectedLogistic.value === 'antar') {
+                        formAntarJemput.classList.remove('hidden'); formAntarJemput.classList.add('flex');
+                        formBawaOutlet.classList.remove('flex'); formBawaOutlet.classList.add('hidden');
+                    } else {
+                        formBawaOutlet.classList.remove('hidden'); formBawaOutlet.classList.add('flex');
+                        formAntarJemput.classList.remove('flex'); formAntarJemput.classList.add('hidden');
+                    }
+                }
+
+                const selectedService = document.querySelector('input[name="service"]:checked');
+                if (selectedService && selectedService.value !== 'satuan') {
+                    formBeratPakaian.classList.remove('hidden'); formBeratPakaian.classList.add('flex');
+                    
+                    const berat = parseFloat(inputBerat.value) || 0;
+                    const hargaPerKg = selectedService.value === 'kilat' ? 12000 : 8000;
+                    currentTotal = berat * hargaPerKg;
+
+                    if (berat > 0) {
+                        displayHarga.textContent = 'Rp ' + currentTotal.toLocaleString('id-ID');
+                        displayHarga.classList.add('text-primary', 'text-2xl', 'font-bold');
+                        displayHarga.classList.remove('text-on-surface-variant', 'text-xs');
+                    } else {
+                        displayHarga.textContent = '(Masukkan berat pakaian)';
+                        displayHarga.classList.remove('text-primary', 'text-2xl', 'font-bold');
+                        displayHarga.classList.add('text-on-surface-variant', 'text-xs');
+                    }
+                } else {
+                    formBeratPakaian.classList.remove('flex'); formBeratPakaian.classList.add('hidden');
+                    currentTotal = 0;
+                    displayHarga.textContent = '(Dihitung saat tiba)';
+                    displayHarga.classList.remove('text-primary', 'text-2xl', 'font-bold');
+                    displayHarga.classList.add('text-on-surface-variant', 'text-xs');
+                }
+            }
+
+            [...services, ...logistics, ...payments, inputBerat].forEach(input => {
+                input.addEventListener('change', updateProgress);
+                if(input.type === 'number') input.addEventListener('input', updateProgress);
+            });
+            updateProgress();
+
+            const btnPesan = document.getElementById('btn-pesan');
+            if(btnPesan) {
+                btnPesan.addEventListener('click', () => {
+                    const selectedService = document.querySelector('input[name="service"]:checked');
+                    const selectedLogistic = document.querySelector('input[name="logistics"]:checked');
+                    const selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+                    if(!selectedService || !selectedLogistic || !selectedPayment) {
+                        alert('Harap pilih Layanan, Logistik, dan Pembayaran terlebih dahulu!');
+                        return;
+                    }
+
+                    if(selectedPayment.value === 'qris') {
+                        document.getElementById('qris-total').textContent = currentTotal > 0 ? 'Rp ' + currentTotal.toLocaleString('id-ID') : 'Ditentukan kurir';
+                        document.getElementById('modal-qris').classList.remove('hidden');
+                        document.getElementById('modal-qris').classList.add('flex');
+                    } else {
+                        prosesPesananAkhir();
+                    }
+                });
+            }
+
+            // LOGIKA KALENDER
+            const timeSlots = document.querySelectorAll('.time-slot');
+            function selectTimeSlot(clickedSlot) {
+                timeSlots.forEach(slot => {
+                    slot.className = 'time-slot py-2 px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-sm';
+                });
+                clickedSlot.className = 'time-slot py-2 px-sm rounded-lg border border-primary bg-primary-container/10 text-primary font-bold transition-all active:scale-95 text-sm shadow-sm';
+            }
+
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', () => selectTimeSlot(slot));
+            });
+            if (timeSlots.length > 0) selectTimeSlot(timeSlots[0]);
+
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+            let currentDate = new Date();
+            let displayedYear = currentDate.getFullYear();
+            let displayedMonth = currentDate.getMonth();
+            let selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+
+            const calendarGrid = document.getElementById('calendar-grid');
+            const currentMonthText = document.getElementById('current-month-text');
+            const selectedDateText = document.getElementById('selected-date-text');
+            const btnPrev = document.getElementById('prev-month');
+            const btnNext = document.getElementById('next-month');
+
+            function renderCalendar() {
+                currentMonthText.textContent = `${monthNames[displayedMonth]} ${displayedYear}`;
+                const firstDay = new Date(displayedYear, displayedMonth, 1).getDay();
+                const daysInMonth = new Date(displayedYear, displayedMonth + 1, 0).getDate();
+
+                calendarGrid.innerHTML = '';
+                for (let i = 0; i < firstDay; i++) {
+                    calendarGrid.innerHTML += `<div class="aspect-square flex items-center justify-center p-sm"></div>`;
+                }
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(displayedYear, displayedMonth, day);
+                    const isPast = dateObj < today;
+                    const isSelected = dateObj.getTime() === selectedDate.getTime();
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button'; 
+                    btn.textContent = day;
+
+                    if (isPast) {
+                        btn.className = "aspect-square flex items-center justify-center p-2 rounded-full text-on-surface-variant/30 cursor-not-allowed font-medium text-sm";
+                        btn.disabled = true;
+                    } else if (isSelected) {
+                        btn.className = "aspect-square flex items-center justify-center p-2 rounded-full bg-primary-container text-white font-bold text-sm shadow-sm transition-transform active:scale-95";
+                    } else {
+                        btn.className = "aspect-square flex items-center justify-center p-2 rounded-full hover:bg-surface-variant/50 text-on-surface transition-colors font-medium text-sm";
+                    }
+
+                    if (!isPast) {
+                        btn.addEventListener('click', () => {
+                            selectedDate = new Date(displayedYear, displayedMonth, day);
+                            globalSelectedDate = selectedDate; // Sinkronkan ke variabel global
+                            updateSelectedDateText();
+                            renderCalendar();
+                        });
+                    }
+                    calendarGrid.appendChild(btn);
+                }
+            }
+
+            function updateSelectedDateText() {
+                const dayName = dayNames[selectedDate.getDay()];
+                const day = selectedDate.getDate();
+                const monthName = monthNames[selectedDate.getMonth()];
+                const year = selectedDate.getFullYear();
+                selectedDateText.textContent = `${dayName}, ${day} ${monthName} ${year}`;
+            }
+
+            btnPrev.addEventListener('click', () => {
+                displayedMonth--;
+                if (displayedMonth < 0) { displayedMonth = 11; displayedYear--; }
+                renderCalendar();
+            });
+
+            btnNext.addEventListener('click', () => {
+                displayedMonth++;
+                if (displayedMonth > 11) { displayedMonth = 0; displayedYear++; }
+                renderCalendar();
+            });
+
+            updateSelectedDateText();
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Riwayat Pesanan - Lauvdry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = { theme: { extend: { colors: { "primary": "#006591", "on-primary": "#ffffff", "primary-container": "#0ea5e9", "surface-container-lowest": "#ffffff", "surface": "#f6faff", "on-surface": "#171c20", "on-surface-variant": "#3e4850", "outline-variant": "#bec8d2", "surface-container": "#eaeef4" }, borderRadius: { "xl": "0.75rem" }, spacing: { "md": "1rem", "lg": "1.5rem", "xl": "2.5rem", "container-max": "1200px" }, fontFamily: { "headline-md": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"] } } } }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24 md:pb-0 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-surface shadow-sm fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg py-md mx-auto">
+        <div class="max-w-container-max w-full mx-auto flex justify-between items-center">
+            <h1 class="font-headline-md font-bold text-primary">Lauvdry</h1>
+            <nav class="hidden md:flex items-center space-x-lg">
+                <a class="font-label-md text-on-surface-variant hover:text-primary" href="dashboard.html">Beranda</a>
+                <a class="font-label-md text-on-surface-variant hover:text-primary" href="layanan.html">Layanan</a>
+                <a class="font-label-md text-primary border-b-2 border-primary py-1" href="riwayatpesanan.html">Pesanan</a>
+            </nav>
+            <button onclick="location.href='profil.html'" class="hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-primary text-[28px]">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-28 pb-12 px-md md:px-gutter max-w-container-max mx-auto w-full flex flex-col">
+        <div class="mb-xl">
+            <h1 class="font-bold text-3xl text-on-surface mb-6">Riwayat Pesanan</h1>
+            <div class="flex gap-2 overflow-x-auto pb-2 snap-x scrollbar-hide">
+                <button class="snap-start flex-shrink-0 bg-primary-container text-white text-sm font-medium px-4 py-2 rounded-full">Semua</button>
+                <button class="snap-start flex-shrink-0 bg-surface-container-high text-on-surface-variant text-sm font-medium px-4 py-2 rounded-full border border-outline-variant">Sedang Diproses</button>
+                <button class="snap-start flex-shrink-0 bg-surface-container-high text-on-surface-variant text-sm font-medium px-4 py-2 rounded-full border border-outline-variant">Selesai</button>
+            </div>
+        </div>
+
+        <!-- Order List Container (Dynamic) -->
+        <div id="order-list" class="flex flex-col gap-6 hidden">
+            <!-- JS Inject Here -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="empty-state" class="flex flex-col items-center justify-center flex-grow py-12 md:py-24">
+            <div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-6 text-outline-variant">
+                <span class="material-symbols-outlined text-5xl">receipt_long</span>
+            </div>
+            <h2 class="font-bold text-xl text-on-surface mb-2 text-center">Belum ada pesanan</h2>
+            <p class="text-on-surface-variant text-center max-w-sm mb-8">Riwayat pesanan kamu masih kosong. Yuk, buat pesanan laundry pertamamu sekarang!</p>
+            <button onclick="location.href='buatpesanan.html'" class="bg-primary text-white font-bold px-6 py-3 rounded-xl hover:opacity-90 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">add_circle</span> Buat Pesanan
+            </button>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-md pb-4 pt-2 bg-surface shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.04)] rounded-t-xl">
+        <button onclick="location.href='dashboard.html'" class="flex flex-col items-center text-on-surface-variant px-4 py-1 rounded-xl"><span class="material-symbols-outlined mb-1">home</span><span class="text-[10px] font-medium">Beranda</span></button>
+        <button onclick="location.href='layanan.html'" class="flex flex-col items-center text-on-surface-variant px-4 py-1"><span class="material-symbols-outlined mb-1">local_laundry_service</span><span class="text-[10px] font-medium">Layanan</span></button>
+        <button class="flex flex-col items-center text-primary bg-primary-container/10 px-4 py-1 rounded-xl"><span class="material-symbols-outlined mb-1 filled">receipt_long</span><span class="text-[10px] font-medium">Pesanan</span></button>
+        <button onclick="location.href='profil.html'" class="flex flex-col items-center text-on-surface-variant px-4 py-1"><span class="material-symbols-outlined mb-1">person</span><span class="text-[10px] font-medium">Profil</span></button>
+    </nav>
+
+    <!-- Script Render Dinamis -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'index.html';
+
+            const userEmail = localStorage.getItem('currentUserEmail');
+            const storageKey = 'linenfresh_orders_' + userEmail;
+            const orders = JSON.parse(localStorage.getItem(storageKey)) || [];
+            const orderList = document.getElementById('order-list');
+            const emptyState = document.getElementById('empty-state');
+
+            if(orders.length > 0) {
+                emptyState.classList.add('hidden');
+                orderList.classList.remove('hidden');
+
+                orderList.innerHTML = '';
+                orders.forEach(order => {
+                    orderList.innerHTML += `
+                    <article class="bg-surface-container-lowest rounded-xl shadow-sm p-6 border border-surface-variant hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-sm text-outline font-medium mb-1">${order.date}</p>
+                                <h2 class="font-bold text-xl text-on-surface">${order.id}</h2>
+                            </div>
+                            <span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">local_laundry_service</span> ${order.status}
+                            </span>
+                        </div>
+                        <div class="bg-surface-container-low rounded-lg p-4 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-surface-container p-2 rounded-md text-primary"><span class="material-symbols-outlined">dry_cleaning</span></div>
+                                <div><p class="text-on-surface font-bold">${order.serviceName}</p></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-surface-variant pt-4">
+                            <p class="font-bold text-xl text-primary">${order.price}</p>
+                            <button class="text-primary text-sm font-bold flex items-center gap-1 hover:opacity-80">Detail <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+                        </div>
+                    </article>`;
+                });
+            } else {
+                emptyState.classList.remove('hidden');
+                orderList.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

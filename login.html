@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Masuk / Daftar - Lauvdry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006591",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#c9e6ff",
+                        "background": "#f6faff",
+                        "on-background": "#171c20",
+                        "surface": "#f6faff",
+                        "on-surface": "#171c20",
+                        "on-surface-variant": "#3e4850",
+                        "surface-variant": "#dee3e9",
+                        "outline": "#6e7881",
+                        "outline-variant": "#bec8d2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f0f4fa",
+                        "surface-container": "#eaeef4",
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at bottom left, rgba(201, 230, 255, 0.4), transparent 40%), 
+                        radial-gradient(circle at top right, rgba(201, 230, 255, 0.2), transparent 40%),
+                        #f6faff;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex items-center justify-center p-4">
+
+    <!-- Container Utama -->
+    <div class="bg-surface-container-lowest w-full max-w-md p-8 md:p-10 rounded-3xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] relative overflow-hidden">
+        
+        <!-- ======================= -->
+        <!-- FORM LOGIN (MASUK)      -->
+        <!-- ======================= -->
+        <div id="login-view" class="block transition-all duration-300">
+            <div class="flex flex-col items-center mb-8">
+                <div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-5">
+                    <span class="material-symbols-outlined text-[28px]" data-icon="local_laundry_service">local_laundry_service</span>
+                </div>
+                <h1 class="font-headline-md text-2xl font-bold text-on-surface mb-2 text-center">Selamat Datang Kembali</h1>
+                <p class="text-on-surface-variant text-center text-sm">Masuk dengan mudah untuk mengelola cucian Anda.</p>
+            </div>
+
+            <button type="button" onclick="alert('Fitur login dengan nomor telepon saat ini belum tersedia. Silakan gunakan email untuk masuk.')" class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-outline-variant rounded-xl text-on-surface font-medium hover:bg-surface-container transition-colors active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+                Lanjut dengan Nomor Telepon
+            </button>
+
+            <div class="flex items-center my-6">
+                <div class="flex-1 border-t border-surface-variant"></div>
+                <span class="px-4 text-sm text-outline">atau</span>
+                <div class="flex-1 border-t border-surface-variant"></div>
+            </div>
+
+            <!-- Tambahan ID form-login -->
+            <form id="form-login" class="space-y-4">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">mail</span>
+                    </div>
+                    <input id="login-email" type="email" placeholder="Email Anda" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
+                    </div>
+                    <input id="login-password" type="password" placeholder="Password" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <div class="flex justify-end">
+                    <a href="#" class="text-sm font-medium text-primary hover:opacity-80 transition-opacity">Lupa Password?</a>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-semibold hover:opacity-90 transition-opacity active:scale-[0.98] mt-2 shadow-sm shadow-primary/20">
+                    Masuk
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-sm text-on-surface-variant">
+                Belum punya akun? 
+                <button type="button" onclick="toggleView('register')" class="text-primary font-semibold hover:underline border-b border-dashed border-primary pb-0.5">Daftar sekarang</button>
+            </p>
+        </div>
+
+        <!-- ======================= -->
+        <!-- FORM SIGN UP (DAFTAR)   -->
+        <!-- ======================= -->
+        <div id="register-view" class="hidden transition-all duration-300">
+            <div class="flex flex-col items-center mb-8">
+                <div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-5">
+                    <span class="material-symbols-outlined text-[28px]" data-icon="person_add">person_add</span>
+                </div>
+                <h1 class="font-headline-md text-2xl font-bold text-on-surface mb-2 text-center">Buat Akun Baru</h1>
+                <p class="text-on-surface-variant text-center text-sm">Bergabung dengan Lauvdry sekarang.</p>
+            </div>
+
+            <!-- Tambahan ID form-register -->
+            <form id="form-register" class="space-y-4">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">person</span>
+                    </div>
+                    <input id="reg-name" type="text" placeholder="Nama Lengkap" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">mail</span>
+                    </div>
+                    <input id="reg-email" type="email" placeholder="Email Anda" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">call</span>
+                    </div>
+                    <input id="reg-phone" type="tel" placeholder="Nomor Telepon" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
+                    </div>
+                    <input id="reg-password" type="password" placeholder="Buat Password" class="w-full pl-11 pr-4 py-3 bg-surface-container-low border-transparent focus:border-primary focus:bg-surface-container-lowest focus:ring-0 rounded-xl text-on-surface placeholder-outline transition-colors" required>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-semibold hover:opacity-90 transition-opacity active:scale-[0.98] mt-4 shadow-sm shadow-primary/20">
+                    Daftar
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-sm text-on-surface-variant">
+                Sudah punya akun? 
+                <button type="button" onclick="toggleView('login')" class="text-primary font-semibold hover:underline border-b border-dashed border-primary pb-0.5">Masuk sekarang</button>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT LOGIKA AUTHENTICATION -->
+    <script>
+        // Cek jika sudah login, langsung lempar ke dasbor
+        if(localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'dashboard.html';
+        }
+
+        function toggleView(view) {
+            const loginView = document.getElementById('login-view');
+            const registerView = document.getElementById('register-view');
+
+            if (view === 'register') {
+                loginView.classList.add('hidden');
+                loginView.classList.remove('block');
+                
+                registerView.classList.remove('hidden');
+                registerView.classList.add('block');
+            } else {
+                registerView.classList.add('hidden');
+                registerView.classList.remove('block');
+                
+                loginView.classList.remove('hidden');
+                loginView.classList.add('block');
+            }
+        }
+
+        // Menangani proses pendaftaran
+        document.getElementById('form-register').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah form memuat ulang halaman
+            
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-password').value;
+
+            // Ambil daftar pengguna dari penyimpanan lokal
+            let users = JSON.parse(localStorage.getItem('linenfresh_users')) || [];
+
+            // Cek apakah email sudah terdaftar
+            const userExists = users.find(u => u.email === email);
+            if(userExists) {
+                alert('Email ini sudah terdaftar. Silakan masuk.');
+                return;
+            }
+
+            // Simpan pengguna baru
+            const newUser = { name, email, phone, password };
+            users.push(newUser);
+            localStorage.setItem('linenfresh_users', JSON.stringify(users));
+
+            alert('Pendaftaran berhasil! Silakan masuk dengan akun baru Anda.');
+            
+            // Pindahkan tampilan kembali ke form masuk dan kosongkan input
+            this.reset();
+            toggleView('login');
+        });
+
+        // Menangani proses masuk
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            let users = JSON.parse(localStorage.getItem('linenfresh_users')) || [];
+
+            // Cocokkan data pengguna
+            const validUser = users.find(u => u.email === email && u.password === password);
+
+            if(validUser) {
+                // Beri tanda bahwa pengguna berhasil masuk dan simpan nama mereka
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUserName', validUser.name);
+                localStorage.setItem('currentUserEmail', validUser.email); // Tambahan baru
+                
+                window.location.href = 'dashboard.html';
+            }
+                else {
+                    alert('Email atau password salah. Silakan coba lagi.');
+                }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Pilih Waktu Kedatangan - Lauvdry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f6faff",
+                      "surface-variant": "#dee3e9",
+                      "secondary": "#006c49",
+                      "primary": "#006591",
+                      "surface": "#f6faff",
+                      "inverse-primary": "#89ceff",
+                      "on-primary-fixed": "#001e2f",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#edf1f7",
+                      "surface-tint": "#006591",
+                      "primary-fixed": "#c9e6ff",
+                      "on-tertiary-container": "#4d2b00",
+                      "tertiary-fixed-dim": "#ffb86e",
+                      "tertiary": "#8a5100",
+                      "on-secondary-container": "#00714d",
+                      "surface-dim": "#d6dae0",
+                      "on-secondary-fixed": "#002113",
+                      "surface-container-high": "#e4e8ee",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#004c6e",
+                      "surface-container-highest": "#dee3e9",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-tertiary-fixed-variant": "#693c00",
+                      "on-tertiary-fixed": "#2c1600",
+                      "inverse-surface": "#2c3135",
+                      "on-surface": "#171c20",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#171c20",
+                      "surface-container": "#eaeef4",
+                      "primary-container": "#0ea5e9",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#de8712",
+                      "on-surface-variant": "#3e4850",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary-fixed-dim": "#4edea3",
+                      "outline": "#6e7881",
+                      "tertiary-fixed": "#ffdcbd",
+                      "primary-fixed-dim": "#89ceff",
+                      "outline-variant": "#bec8d2",
+                      "background": "#f6faff",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f0f4fa",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-container": "#003751"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "0.25rem",
+                      "xl": "2.5rem",
+                      "md": "1rem",
+                      "container-max": "1200px",
+                      "lg": "1.5rem",
+                      "sm": "0.5rem",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+    <header class="bg-surface w-full z-50 flex justify-between items-center px-lg py-md max-w-container-max mx-auto border-b border-surface-variant">
+        <button onclick="location.href='buatpesanan.html'" class="text-on-surface hover:opacity-80 transition-opacity flex items-center justify-center p-2 rounded-full hover:bg-surface-variant/50">
+            <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+        </button>
+        <div class="font-headline-md text-headline-md font-bold text-primary text-center">
+            Pilih Waktu Kedatangan
+        </div>
+        <div class="w-10"></div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-md md:p-xl">
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.04)] w-full max-w-4xl flex flex-col md:flex-row overflow-hidden border border-surface-variant/50">
+            
+            <section class="w-full md:w-1/2 p-lg border-b md:border-b-0 md:border-r border-surface-variant bg-surface/50 flex flex-col">
+                <div class="mb-lg flex justify-between items-center">
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Pilih Tanggal</h2>
+                    <div class="flex gap-sm">
+                        <button id="prev-month" class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant transition-colors">
+                            <span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+                        </button>
+                        <span id="current-month-text" class="font-label-md text-label-md flex items-center justify-center w-32">Bulan Tahun</span>
+                        <button id="next-month" class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant transition-colors">
+                            <span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-xs mb-sm text-center">
+                    <div class="font-label-md text-label-md text-on-surface-variant">Min</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Sen</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Sel</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Rab</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Kam</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Jum</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant">Sab</div>
+                </div>
+                
+                <div id="calendar-grid" class="grid grid-cols-7 gap-xs text-center flex-grow">
+                    </div>
+                
+                <div class="mt-lg flex items-center gap-sm text-on-surface-variant bg-surface-container p-sm rounded-lg">
+                    <span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+                    <span class="font-body-md text-body-md text-sm">Drop-off di: <strong>Lauvdry Pusat</strong></span>
+                </div>
+            </section>
+
+            <section class="w-full md:w-1/2 p-lg flex flex-col">
+                <div class="mb-lg">
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Waktu Tersedia</h2>
+                    <p id="selected-date-text" class="font-body-md text-body-md text-on-surface-variant">Hari, Tanggal Bulan Tahun</p>
+                </div>
+                <div class="grid grid-cols-2 gap-sm flex-grow overflow-y-auto pr-2 pb-lg">
+                    
+                    <div class="col-span-2 mb-sm mt-xs">
+                        <span class="font-label-md text-label-md text-outline">Pagi</span>
+                    </div>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        08:00 - 10:00
+                    </button>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        10:00 - 12:00
+                    </button>
+
+                    <div class="col-span-2 mb-sm mt-md">
+                        <span class="font-label-md text-label-md text-outline">Siang / Sore</span>
+                    </div>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        12:00 - 14:00
+                    </button>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        14:00 - 16:00
+                    </button>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        16:00 - 18:00
+                    </button>
+
+                    <div class="col-span-2 mb-sm mt-md">
+                        <span class="font-label-md text-label-md text-outline">Malam</span>
+                    </div>
+                    <button class="time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md">
+                        18:00 - 20:00
+                    </button>
+                    <button class="py-md px-sm rounded-lg border border-surface-variant/50 bg-surface-variant/20 text-on-surface-variant/40 cursor-not-allowed text-center font-body-md text-body-md relative overflow-hidden" disabled="">
+                        20:00 - 22:00
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAiPjwvcmVjdD4KPHBhdGggZD0iTTAgNEw0IDBaTTQgMEwwIDRaIiBzdHJva2U9IiMzZTQ4NTAiIHN0cm9rZS1vcGFjaXR5PSIwLjEiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=')] opacity-50"></div>
+                    </button>
+                </div>
+
+                <div class="mt-auto pt-lg border-t border-surface-variant">
+                    <button class="w-full py-lg px-xl bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center justify-center gap-sm">
+                        Konfirmasi Jadwal
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- LOGIKA PEMILIHAN WAKTU ---
+            const timeSlots = document.querySelectorAll('.time-slot');
+
+            function selectTimeSlot(clickedSlot) {
+                timeSlots.forEach(slot => {
+                    // Kembalikan ke mode tidak aktif
+                    slot.className = 'time-slot py-md px-sm rounded-lg border border-surface-variant bg-surface-container-lowest hover:bg-surface-variant/20 text-on-surface transition-all active:scale-95 text-center font-body-md text-body-md';
+                });
+
+                // Ubah tampilan slot yang diklik menjadi aktif
+                clickedSlot.className = 'time-slot py-md px-sm rounded-lg border border-primary bg-primary-container/10 text-primary font-bold transition-all active:scale-95 text-center font-body-md text-body-md shadow-[0_2px_10px_-2px_rgba(14,165,233,0.2)]';
+            }
+
+            // Pasang event klik di semua tombol waktu
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', () => selectTimeSlot(slot));
+            });
+
+            // Otomatis pilih slot pertama saat halaman dimuat
+            if (timeSlots.length > 0) selectTimeSlot(timeSlots[0]);
+
+
+            // --- LOGIKA KALENDER ---
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const dayNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+            let currentDate = new Date();
+            let displayedYear = currentDate.getFullYear();
+            let displayedMonth = currentDate.getMonth();
+
+            // Set hari yang terpilih default ke hari ini
+            let selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+
+            const calendarGrid = document.getElementById('calendar-grid');
+            const currentMonthText = document.getElementById('current-month-text');
+            const selectedDateText = document.getElementById('selected-date-text');
+            const btnPrev = document.getElementById('prev-month');
+            const btnNext = document.getElementById('next-month');
+
+            function renderCalendar() {
+                currentMonthText.textContent = `${monthNames[displayedMonth]} ${displayedYear}`;
+
+                const firstDay = new Date(displayedYear, displayedMonth, 1).getDay();
+                const daysInMonth = new Date(displayedYear, displayedMonth + 1, 0).getDate();
+
+                calendarGrid.innerHTML = '';
+
+                // Buat kotak kosong untuk tanggal sebelum hari pertama di bulan itu
+                for (let i = 0; i < firstDay; i++) {
+                    calendarGrid.innerHTML += `<div class="aspect-square flex items-center justify-center p-sm"></div>`;
+                }
+
+                // Normalisasi jam untuk pengecekan tanggal kadaluarsa
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(displayedYear, displayedMonth, day);
+                    const isPast = dateObj < today;
+                    const isSelected = dateObj.getTime() === selectedDate.getTime();
+
+                    const btn = document.createElement('button');
+                    btn.textContent = day;
+
+                    if (isPast) {
+                        // Tampilan untuk hari yang sudah lewat
+                        btn.className = "aspect-square flex items-center justify-center p-sm rounded-full text-on-surface-variant/30 cursor-not-allowed font-body-md text-body-md";
+                        btn.disabled = true;
+                    } else if (isSelected) {
+                        // Tampilan untuk hari yang sedang dipilih
+                        btn.className = "aspect-square flex items-center justify-center p-sm rounded-full bg-primary-container text-on-primary font-body-md text-body-md shadow-sm transition-transform active:scale-95";
+                    } else {
+                        // Tampilan untuk hari normal yang bisa diklik
+                        btn.className = "aspect-square flex items-center justify-center p-sm rounded-full hover:bg-surface-variant/50 text-on-surface transition-colors font-body-md text-body-md";
+                    }
+
+                    if (!isPast) {
+                        btn.addEventListener('click', () => {
+                            selectedDate = new Date(displayedYear, displayedMonth, day);
+                            updateSelectedDateText();
+                            renderCalendar(); // Render ulang untuk memindahkan sorotan biru
+                        });
+                    }
+
+                    calendarGrid.appendChild(btn);
+                }
+            }
+
+            function updateSelectedDateText() {
+                const dayName = dayNames[selectedDate.getDay()];
+                const day = selectedDate.getDate();
+                const monthName = monthNames[selectedDate.getMonth()];
+                const year = selectedDate.getFullYear();
+                selectedDateText.textContent = `${dayName}, ${day} ${monthName} ${year}`;
+            }
+
+            // Fungsi tombol ganti bulan
+            btnPrev.addEventListener('click', () => {
+                displayedMonth--;
+                if (displayedMonth < 0) {
+                    displayedMonth = 11;
+                    displayedYear--;
+                }
+                renderCalendar();
+            });
+
+            btnNext.addEventListener('click', () => {
+                displayedMonth++;
+                if (displayedMonth > 11) {
+                    displayedMonth = 0;
+                    displayedYear++;
+                }
+                renderCalendar();
+            });
+
+            // Jalankan fungsi awal
+            updateSelectedDateText();
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>
